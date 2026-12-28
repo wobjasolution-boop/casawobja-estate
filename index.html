@@ -18,7 +18,7 @@
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Record</h2><button class="close" onclick="closeModal()">Close ✕</button></div><div id="modalBody"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const STORE='casawobja_v1';const APP_URL='https://casawobja-estate.wobjasolution.workers.dev';const SUPABASE_URL='https://xlznyhojivqdnrbibwpl.supabase.co';const SUPABASE_PUBLISHABLE_KEY='sb_publishable_WY2LWqBPP6DBpFA_6F_rXw_dy0PNbcc';let supabaseClient=null,currentUser=null,currentRole=null,db=load(),editing=null,cloudBusy=false;
+const STORE='casawobja_v1';const APP_URL='https://casawobja-estate-git.wobjasolution.workers.dev';const SUPABASE_URL='https://xlznyhojivqdnrbibwpl.supabase.co';const SUPABASE_PUBLISHABLE_KEY='sb_publishable_WY2LWqBPP6DBpFA_6F_rXw_dy0PNbcc';let supabaseClient=null,currentUser=null,currentRole=null,db=load(),editing=null,cloudBusy=false;
 function seed(){return {estates:[{id:id(),name:'Maryjane Luxury Apartments',agentRate:5,caution:true,service:true,maintenance:true,security:0,electricity:0},{id:id(),name:'Akporodo Estate',agentRate:5,caution:false,service:false,maintenance:false,security:0,electricity:0}],apartments:[],tenancies:[],payments:[],maintenance:[],expenses:[],audit:[]}}
 function load(){try{return JSON.parse(localStorage.getItem(STORE))||seed()}catch{return seed()}}
 function save(){localStorage.setItem(STORE,JSON.stringify(db));render();if(currentUser)syncCloud().catch(e=>cloudMessage('Cloud save failed: '+e.message,true))}
